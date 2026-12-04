@@ -6,7 +6,7 @@ const { DatabaseSync } = require('node:sqlite');
 const { setTimeout: delay } = require('node:timers/promises');
 const { Marked } = require('marked');
 const sanitize = require('sanitize-html');
-const { defaultEndpoint, normalizeEndpoint, readSettings, hasSecureStorage, readKey, writeSettings } = require('./settings.cjs');
+const { normalizeEndpoint, readSettings, hasSecureStorage, readKey, writeSettings } = require('./settings.cjs');
 
 const markdown = new Marked({
   renderer: { html: () => '' },
@@ -161,7 +161,8 @@ ipcMain.handle('index', async (event, folder, model) => {
   let database;
   try {
     const connection = await getConnection();
-    const cacheModel = connection.endpoint === defaultEndpoint ? model : JSON.stringify([connection.endpoint, model]);
+    // Entries from before configurable endpoints used the local server's model ID alone.
+    const cacheModel = connection.endpoint === 'http://localhost:5005' ? model : JSON.stringify([connection.endpoint, model]);
     const files = [];
     for await (const filename of markdownFiles(folder)) files.push(filename);
     database = new DatabaseSync(path.join(app.getPath('userData'), 'embeddings.sqlite3'));

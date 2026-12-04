@@ -3,7 +3,7 @@ const { randomUUID } = require('node:crypto');
 const path = require('node:path');
 const { app, safeStorage } = require('electron');
 
-const defaultEndpoint = 'http://localhost:5005';
+const defaultEndpoint = 'https://api.openai.com';
 const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
 
 function normalizeEndpoint(value) {
@@ -56,4 +56,4 @@ async function writeSettings(settings) {
   }
 }
 
-module.exports = { defaultEndpoint, normalizeEndpoint, readSettings, hasSecureStorage, readKey, writeSettings };
+module.exports = { normalizeEndpoint, readSettings, hasSecureStorage, readKey, writeSettings };
