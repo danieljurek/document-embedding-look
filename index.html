@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>Markdown Embedding Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <header class="toolbar">
+    <button id="choose" class="primary">Open folder</button>
+    <button id="refresh" disabled>Refresh snapshot</button>
+    <label for="models" id="model-label" hidden>Model</label>
+    <select id="models" hidden></select>
+    <button id="settings">Settings</button>
+  </header>
+  <main>
+    <aside class="sidebar">
+      <div class="side-heading"><h1 id="folder">Documents</h1><span id="count"></span></div>
+      <div id="tree"></div>
+    </aside>
+    <section id="stage" aria-label="Embedding plot">
+      <div class="plot-surface">
+        <canvas id="plot" aria-label="3D document embeddings. Drag to rotate and scroll to zoom. Open any document from the file tree."></canvas>
+        <div id="empty"><h2>Open a Markdown folder</h2><p>Explore how its documents relate to one another.</p></div>
+        <div id="tooltip" hidden></div>
+        <aside id="preview" inert aria-label="Document preview">
+          <header><div><h2 id="preview-name"></h2><div id="preview-path"></div></div><button id="close" aria-label="Close preview">&times;</button></header>
+          <article id="preview-body"></article>
+        </aside>
+      </div>
+      <div class="plot-footer" id="plot-footer" hidden>
+        <div id="legend"></div>
+        <div class="view-controls">
+          <div class="cluster-controls">
+            <label for="cluster-count">Clusters</label>
+            <input id="cluster-count" type="range" min="1" value="1">
+            <output id="cluster-value" for="cluster-count">1</output>
+            <button id="cluster-default">Reset to default</button>
+          </div>
+          <button id="center">Center view</button>
+          <button id="fit">Fit all points</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="statusbar">
+    <div class="status-progress">
+      <label for="progress" id="document-progress-label">Documents</label>
+      <progress id="progress" max="1" value="0" aria-describedby="document-progress-count"></progress>
+      <span id="document-progress-count">0 / 0</span>
+    </div>
+    <div id="status" role="status">Choose a folder to create a snapshot.</div>
+  </footer>
+  <div id="cluster-menu" popover="auto" aria-label="Cluster visibility">
+    <button id="isolate-cluster">Show only this cluster</button>
+    <button id="show-clusters">Show all clusters</button>
+  </div>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form">
+      <h2 id="settings-title">Embedding settings</h2>
+      <label for="embedding-host">API base URL</label>
+      <input id="embedding-host" type="url" required placeholder="https://api.openai.com">
+      <small>Document text is sent to this server to generate embeddings.</small>
+      <label id="keep-key-label" hidden><input id="keep-key" type="checkbox"> Keep saved API key</label>
+      <label for="embedding-key">API key</label>
+      <input id="embedding-key" type="password" autocomplete="off" placeholder="Leave blank for no authentication">
+      <p id="settings-status" role="status"></p>
+      <div class="settings-actions">
+        <button id="cancel-settings" type="button">Cancel</button>
+        <button id="save-settings" class="primary" type="submit">Save settings</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
